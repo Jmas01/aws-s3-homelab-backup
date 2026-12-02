@@ -86,7 +86,7 @@ Steps for both cases, including Deep Archive retrieval, are in [`docs/restore.md
 
 ## Known limits and next steps
 
-- **Short overwrite window for configs and dumps.** The key can't delete, but it can overwrite a file. The previous version is kept for only 1 day in `daily/` and `weekly/`. **Next:** keep old versions for 7–14 days, or enable S3 Object Lock.
+- **Overwrites are recoverable for 30 days, not forever.** The key can't delete, but it can overwrite a file. Versioning keeps the previous copy as an old version for 30 days in `daily/` and `weekly/` (raised from 1 day in December 2026, about $0.20 a month extra), so an attacker who overwrites everything leaves a month to notice and recover. **Next:** S3 Object Lock, so no copy can be replaced or removed for a set time, even by an admin.
 - **Monitoring checks failures, not silence.** **Next:** add a staleness check on the last-success stamp files the script writes.
 - **The NAS boot drive** isn't backed up automatically yet.
 - **The backup host is the speed limit** (~45 MB/s: NAS read plus encryption), not the internet connection. That's fine for nightly increments.

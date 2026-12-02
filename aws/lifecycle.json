@@ -5,14 +5,14 @@
       "Status": "Enabled",
       "Filter": { "Prefix": "daily/" },
       "Expiration": { "Days": 30 },
-      "NoncurrentVersionExpiration": { "NoncurrentDays": 1 }
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 }
     },
     {
       "ID": "weekly-expire-57d",
       "Status": "Enabled",
       "Filter": { "Prefix": "weekly/" },
       "Expiration": { "Days": 57 },
-      "NoncurrentVersionExpiration": { "NoncurrentDays": 1 }
+      "NoncurrentVersionExpiration": { "NoncurrentDays": 30 }
     },
     {
       "ID": "photos-deep-archive",
