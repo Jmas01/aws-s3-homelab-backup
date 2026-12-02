@@ -20,6 +20,20 @@
         "s3:ListMultipartUploadParts"
       ],
       "Resource": "arn:aws:s3:::<your-bucket>/*"
+    },
+    {
+      "Sid": "DenyFromOutsideHome",
+      "Effect": "Deny",
+      "Action": "s3:*",
+      "Resource": [
+        "arn:aws:s3:::<your-bucket>",
+        "arn:aws:s3:::<your-bucket>/*"
+      ],
+      "Condition": {
+        "NotIpAddress": {
+          "aws:SourceIp": "<your-home-ip>/32"
+        }
+      }
     }
   ]
 }

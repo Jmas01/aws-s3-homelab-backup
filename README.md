@@ -40,7 +40,7 @@ flowchart LR
 ## Design decisions
 
 **1. The server's key can upload but can't delete.**
-The IAM policy ([`aws/iam-policy.json`](aws/iam-policy.json)) allows list, upload and read on one bucket, and nothing else. There's no `s3:DeleteObject`. Old copies are removed by **lifecycle rules inside the bucket**, not by the client. If the backup host is compromised, the attacker gets a key that can't destroy the backups, and versioning keeps the previous copy of anything overwritten.
+The IAM policy ([`aws/iam-policy.json`](aws/iam-policy.json)) allows list, upload and read on one bucket, and nothing else. There's no `s3:DeleteObject`. Old copies are removed by **lifecycle rules inside the bucket**, not by the client. If the backup host is compromised, the attacker gets a key that can't destroy the backups, and versioning keeps the previous copy of anything overwritten. A third statement denies every S3 action unless the request comes from my home IP, so a leaked copy of the key is useless anywhere else (tested in the IAM Policy Simulator: denied from another IP, allowed from home).
 
 That's also why the script uses `rclone copy`, never `rclone sync`. `sync` deletes files in the destination that were deleted at the source, so it would carry an accidental or malicious deletion straight into the backup.
 
