@@ -74,10 +74,13 @@ case "$MODE" in
   photos)
     # --size-only: compare by size from the bucket listing, so rclone never has to read
     # an object (they sit in Deep Archive). Originals don't change in place.
+    # --fast-list: list the bucket in one recursive pass, 1,000 objects per request.
+    # Without it rclone listed each photo folder separately: ~17,000 paid LIST requests
+    # a night, about $2.50/month, more than the storage itself (found on the first bill).
     log "copy Immich originals -> photos/"
     "${rc[@]}" copy "$PHOTOS" "${REMOTE}photos" \
       --include '/library/**' --include '/upload/**' --include '/profile/**' \
-      --size-only --transfers 4 --checkers 8 \
+      --size-only --fast-list --transfers 4 --checkers 8 \
       --stats 15m --stats-one-line --stats-log-level NOTICE \
       ${BWLIMIT:+--bwlimit "$BWLIMIT"}
     ;;

@@ -2,7 +2,7 @@
 
 Encrypted, ransomware-resistant off-site backups of a self-hosted homelab (Proxmox, Unraid and self-hosted Docker services) to Amazon S3, for about $1 a month.
 
-**Status:** running daily since November 2026. 226 GiB seeded, and the restore was verified by checksum on a separate machine. Still to do: a Deep Archive photo restore test and the first full month's real cost.
+**Status:** running daily since November 2026. 226 GiB seeded, and the restore was verified by checksum on a separate machine. Still to do: a Deep Archive photo restore test.
 
 ---
 
@@ -82,7 +82,11 @@ Steps for both cases, including Deep Archive retrieval, are in [`docs/restore.md
 
 - **Estimate:** about **$0.60–1.15 a month** all-in, plus about $0.85 one time for the 31,909 photo uploads.
 - **A full photo restore** would cost about $14, almost all of it download fees.
-- **Real numbers:** I'll add them after the first full month.
+- **First bill (November 2026): $1.75.** $0.82 was the one-time move of the photos to Deep Archive, $0.16 was storage, and **$0.76 was requests**: 151,225 of them for about 32,000 files.
+- **What that showed:** rclone was listing the bucket one folder at a time. The photo library spreads across thousands of small folders, so every nightly run made about 17,000 paid LIST requests even when there was nothing new. Over a full month that's about $2.50, four times the storage cost.
+- **The fix:** `--fast-list` on the photo job. rclone now reads the whole listing in one recursive pass at 1,000 objects per request: about 33 requests a night. The nightly check went from about 66 seconds to 5.
+- **Steady cost:** about **$0.70–0.80 a month**.
+- **Lesson:** on S3, requests are a line item. Read the bill by usage type, not just the total.
 
 ## Known limits and next steps
 
