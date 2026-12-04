@@ -2,7 +2,7 @@
 
 Encrypted, ransomware-resistant off-site backups of a self-hosted homelab (Proxmox, Unraid and self-hosted Docker services) to Amazon S3, for about $1 a month.
 
-**Status:** running daily since November 2026. 226 GiB seeded, and the restore was verified by checksum on a separate machine. Still to do: a Deep Archive photo restore test.
+**Status:** running daily since November 2026. 226 GiB seeded. Two restores verified by checksum on a separate machine: a database dump (minutes) and a photo from Glacier Deep Archive (36-hour Bulk restore).
 
 ---
 
@@ -69,6 +69,12 @@ A backup isn't a backup until you've restored from it. On 2026-11-14:
 1. I downloaded an encrypted 114 MB database dump from the S3 console.
 2. I decrypted it on a **different machine** using **only the password from my password manager**, with a one-off rclone crypt remote. Decrypting took 0.3 s.
 3. Its SHA-256 matched the original on the NAS exactly.
+
+On 2026-12-04, the same for a photo in **Glacier Deep Archive**, which can't be downloaded until it's restored:
+
+1. I requested a Bulk restore of one 3.7 MB photo. It was ready **36 h 22 min** later, inside the 48 hours AWS quotes, and an email arrived when it finished.
+2. I downloaded it and decrypted it on the separate machine the same way, in 0.18 s.
+3. Its SHA-256 matched the original on the NAS exactly, and the photo opened.
 
 Steps for both cases, including Deep Archive retrieval, are in [`docs/restore.md`](docs/restore.md).
 
